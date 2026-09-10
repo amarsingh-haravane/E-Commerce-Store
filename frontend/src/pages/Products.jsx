@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import API from "../services/api";
 import ProductCard from "../components/ProductCard";
 
@@ -8,17 +7,17 @@ const Products = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
+    const [search, setSearch] = useState("");
+    const [category, setCategory] = useState("All");
+    const [sort, setSort] = useState("default");
+
     useEffect(() => {
         const fetchProducts = async () => {
             try {
-                const response =
-                    await API.get("/products");
-
+                const response = await API.get("/products");
                 setProducts(response.data);
             } catch (error) {
-                setError(
-                    "Failed to load products"
-                );
+                setError("Failed to load products");
             } finally {
                 setLoading(false);
             }
@@ -27,66 +26,117 @@ const Products = () => {
         fetchProducts();
     }, []);
 
-    if (loading) {
-        return (
-            <main className="page-container">
-                <h2>Loading products...</h2>
-            </main>
+    const categories = [
+        "All",
+        ...new Set(products.map((product) => product.category)),
+    ];
+
+    let filteredProducts = products.filter((product) =>
+        product.name.toLowerCase().includes(search.toLowerCase())
+    );
+
+    if (category !== "All") {
+        filteredProducts = filteredProducts.filter(
+            (product) => product.category === category
         );
     }
 
-    if (error) {
-        return (
-            <main className="page-container">
-                <h2 className="error-message">
-                    {error}
-                </h2>
-            </main>
+    if (sort === "price-low") {
+        filteredProducts = [...filteredProducts].sort(
+            (a, b) => a.price - b.price
         );
+    }
+
+    if (sort === "price-high") {
+        filteredProducts = [...filteredProducts].sort(
+            (a, b) => b.price - a.price
+        );
+    }
+
+    if (sort === "name") {
+        filteredProducts = [...filteredProducts].sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+    }
+
+    if (loading) {
+        return <h2>Loading products...</h2>;
+    }
+
+    if (error) {
+        return <h2>{error}</h2>;
     }
 
     return (
         <main className="page-container">
 
             <div className="products-header">
-
                 <div>
-                    <h1>Our Products</h1>
-
-                    <p>
-                        Discover our latest products
+                    <p className="product-label">Shop</p>
+                    <h1>Products</h1>
+                    <p className="products-subtitle">
+                        Find the products you are looking for.
                     </p>
                 </div>
+            </div>
 
-                <span>
-                    {products.length} products
-                </span>
+            {/* Search and filters */}
+            <div className="product-filters">
+
+                <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="search-input"
+                />
+
+                <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="filter-select"
+                >
+                    {categories.map((item) => (
+                        <option key={item} value={item}>
+                            {item}
+                        </option>
+                    ))}
+                </select>
+
+                <select
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value)}
+                    className="filter-select"
+                >
+                    <option value="default">Sort: Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
 
             </div>
 
-            {products.length === 0 ? (
-                <div className="empty-state">
+            {/* Result count */}
+            <div className="products-result-count">
+                Showing {filteredProducts.length} of {products.length} products
+            </div>
 
-                    <h2>
-                        No products available
-                    </h2>
-
+            {/* Products */}
+            {filteredProducts.length === 0 ? (
+                <div className="products-empty">
+                    <h2>No products found</h2>
                     <p>
-                        Check back later for new
-                        products.
+                        Try changing your search or category filter.
                     </p>
-
                 </div>
             ) : (
                 <div className="product-grid">
-
-                    {products.map((product) => (
+                    {filteredProducts.map((product) => (
                         <ProductCard
                             key={product._id}
                             product={product}
                         />
                     ))}
-
                 </div>
             )}
 

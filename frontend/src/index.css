@@ -2453,3 +2453,140 @@ button {
   }
 
 }
+
+
+/* Products Page */
+
+.products-header {
+    margin-bottom: 25px;
+}
+
+.product-label {
+    margin: 0 0 6px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.products-header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #111827;
+}
+
+.products-subtitle {
+    margin-top: 8px;
+    color: #6b7280;
+}
+
+/* Search and filters */
+
+.product-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.search-input,
+.filter-select {
+    height: 44px;
+    box-sizing: border-box;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 0 13px;
+    font-size: 14px;
+    background: #ffffff;
+    color: #111827;
+    outline: none;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filter-select {
+    min-width: 180px;
+    cursor: pointer;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Result count */
+
+.products-result-count {
+    margin-bottom: 18px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* Empty results */
+
+.products-empty {
+    padding: 60px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.products-empty h2 {
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.products-empty p {
+    margin: 0;
+    color: #6b7280;
+}
+
+/* Product grid */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .product-filters {
+        flex-direction: column;
+    }
+
+    .search-input,
+    .filter-select {
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .products-header h1 {
+        font-size: 27px;
+    }
+}
